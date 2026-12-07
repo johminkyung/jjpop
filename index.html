@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJ스토어 | 아기자기한 소품 &amp; 키즈·시즌 잡화</title>
+  <style>
+    :root {
+      --bg-top: #fff9f5;
+      --bg-bottom: #fdf2ec;
+      --card-bg: #ffffff;
+      --text-main: #2d2624;
+      --text-sub: #7a6b65;
+      --accent-red: #c94a4a;
+      --accent-green: #2f6f55;
+      --accent-gold: #d99b38;
+      --border-soft: #f0dfd6;
+      --shadow: 0 8px 20px rgba(95, 62, 48, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 44px 18px 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    /* 상단 시즌 배지 */
+    .season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      color: var(--accent-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 스토어 로고/아바타 */
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe5dc 0%, #ffd2c4 100%);
+      border: 3px solid #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .bio {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    /* 카테고리 키워드 태그 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 26px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+    }
+
+    /* 링크 버튼 목록 */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      text-align: left;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-red);
+      box-shadow: 0 12px 24px rgba(201, 74, 74, 0.12);
+    }
+
+    /* 시즌/메인 강조 버튼 */
+    .link-card.featured {
+      background: linear-gradient(135deg, #c94a4a 0%, #b33939 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .link-card.featured .link-desc {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .link-card.featured .arrow {
+      color: #fff;
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff5f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .link-card.featured .icon-box {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .link-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .link-desc {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .arrow {
+      font-size: 1rem;
+      color: #b8a69e;
+      font-weight: 700;
+    }
+
+    /* 하단 공지/푸터 */
+    .notice-box {
+      margin-top: 26px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed #e3c8bc;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: #a3928b;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="season-badge">WINTER &amp; CHRISTMAS PICK</div>
+
+    <div class="avatar">JJ</div>
+    <h1>JJ스토어</h1>
+    <p class="bio">
+      일상에 귀여움을 더하는 감성 소품과<br />
+      아이들이 좋아하는 시즌·키즈 잡화 셀렉트숍
+    </p>
+
+    <div class="tags">
+      <span class="tag">#크리스마스소품</span>
+      <span class="tag">#키즈잡화</span>
+      <span class="tag">#귀여운문구·리빙</span>
+      <span class="tag">#선물추천</span>
+    </div>
+
+    <section class="link-list">
+      <!-- 1. 메인 쇼핑몰 / 스마트스토어 -->
+      <a class="link-card featured" href="https://smartstore.naver.com" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">01</div>
+          <div>
+            <div class="link-title">크리스마스 &amp; 연말 선물 특가전</div>
+            <div class="link-desc">오너먼트 · 트리 소품 · 키즈 홀리데이 기프트</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- 2. 전체 상품 스토어 -->
+      <a class="link-card" href="https://smartstore.naver.com" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">02</div>
+          <div>
+            <div class="link-title">JJ스토어 공식 온라인몰</div>
+            <div class="link-desc">전체 신상품 &amp; 베스트 귀여운 잡화 모아보기</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- 3. 키즈 인기템 모음 -->
+      <a class="link-card" href="https://smartstore.naver.com" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">03</div>
+          <div>
+            <div class="link-title">키즈 애착템 · 등원·학용품</div>
+            <div class="link-desc">파우치 · 키링 · 미니백 · 아이방 인테리어 소품</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- 4. 인스타그램 -->
+      <a class="link-card" href="https://instagram.com" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">04</div>
+          <div>
+            <div class="link-title">인스타그램 신상 입고 소식</div>
+            <div class="link-desc">실물 컷 · 입고 일정 · 이벤트 공지</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- 5. 카카오톡 문의 -->
+      <a class="link-card" href="https://pf.kakao.com" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="icon-box">05</div>
+          <div>
+            <div class="link-title">카카오톡 채널 · 단체/선물 문의</div>
+            <div class="link-desc">어린이집 답례품 · 재고 및 배송 빠른 상담</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </section>
+
+    <div class="notice-box">
+      <strong>배송 안내</strong> · 평일 오후 2시 이전 주문 시 당일 출고됩니다.<br />
+      선물 포장 옵션은 주문 페이지에서 선택하실 수 있어요.
+    </div>
+
+    <footer>© 2026 JJ STORE. All rights reserved.</footer>
+  </main>
+</body>
+</html>
